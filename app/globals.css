@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@theme {
+  --color-bg: #101014; --color-surface: #18181e; --color-card: #202027; --color-raised: #2a2a33;
+  --color-line: #30303a; --color-ink: #f4f4f7; --color-muted: #9b9ba8;
+  --color-accent: #c9c2ee; --color-accent-ink: #191724; --color-ok: #5fcf8e; --color-bad: #ef8189; --color-star: #e8bd57;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+body { @apply bg-bg text-ink antialiased; color-scheme: dark; }
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-surface; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-ink transition hover:brightness-110 active:scale-[.98] disabled:opacity-50 cursor-pointer; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-card px-4 py-2.5 text-sm font-semibold transition hover:bg-raised disabled:opacity-50 cursor-pointer; }
+  .input { @apply w-full rounded-xl border border-line bg-card px-4 py-2.5 text-sm outline-none transition placeholder:text-muted focus:border-accent; }
+  .chip { @apply shrink-0 rounded-full border border-line bg-card px-4 py-1.5 text-sm transition hover:bg-raised cursor-pointer; }
+  .chip-on { @apply border-accent bg-accent text-accent-ink hover:bg-accent; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
